@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212">
+
+    <RelativeLayout
+        android:id="@+id/layoutListView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/layoutHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1E1E1E"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Muzica Ta"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_centerVertical="true"/>
+
+            <TextView
+                android:id="@+id/btnMenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⋮"
+                android:textColor="#FFFFFF"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:paddingHorizontal="10dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:clickable="true"
+                android:focusable="true"/>
+        </RelativeLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPlaylist"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/layoutHeader"
+            android:layout_above="@+id/layoutMiniPlayer"
+            android:padding="10dp"/>
+
+        <LinearLayout
+            android:id="@+id/layoutMiniPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:layout_alignParentBottom="true"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#282828"
+            android:paddingHorizontal="15dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/tvMiniSongTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nicio piesă selectată"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:layout_marginEnd="10dp"/>
+
+            <TextView android:id="@+id/btnMiniPrev" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="⏮" android:textColor="#FFFFFF" android:textSize="30sp" android:padding="5dp" />
+
+            <TextView
+                android:id="@+id/btnMiniPlayPause"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:text="▶"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:gravity="center"
+                android:background="#1DB954"
+                android:layout_marginHorizontal="10dp" />
+
+            <TextView android:id="@+id/btnMiniNext" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="⏭" android:textColor="#FFFFFF" android:textSize="30sp" android:padding="5dp" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutDetailView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#121212"
+        android:padding="20dp"
+        android:visibility="gone" >
+
+        <Button
+            android:id="@+id/btnBackToList"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="↓ Înapoi la listă"
+            android:background="#00000000"
+            android:textColor="#1DB954"
+            android:layout_gravity="start"
+            android:layout_marginBottom="30dp"/>
+
+        <TextView android:id="@+id/tvSongTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Nume Piesă" android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold" />
+
+        <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Mod Independent" android:textColor="#1DB954" android:layout_marginBottom="30dp" android:layout_marginTop="5dp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="20dp">
+            <TextView android:id="@+id/tvCurrentTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0:00" android:textColor="#B3B3B3" />
+            <SeekBar android:id="@+id/seekBar" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:progressTint="#1DB954" android:thumbTint="#1DB954" />
+            <TextView android:id="@+id/tvTotalTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0:00" android:textColor="#B3B3B3" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="40dp">
+            <Button android:id="@+id/btnPrev" android:layout_width="60dp" android:layout_height="60dp" android:background="#00000000" android:text="⏮" android:textColor="#FFFFFF" android:textSize="36sp" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:backgroundTint="#1DB954"
+                android:text="▶"
+                android:textColor="#FFFFFF"
+                android:textSize="36sp"
+                android:layout_marginHorizontal="15dp" />
+            <Button android:id="@+id/btnNext" android:layout_width="60dp" android:layout_height="60dp" android:background="#00000000" android:text="⏭" android:textColor="#FFFFFF" android:textSize="36sp" />
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#333333" android:layout_marginBottom="20dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Setări Surround" android:textColor="#B3B3B3" android:textSize="18sp" android:layout_marginBottom="10dp" />
+
+        <Button
+            android:id="@+id/btnDisconnect"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Ieși din Grup (Mod Independent)"
+            android:backgroundTint="#E53935"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="20dp"
+            android:visibility="gone"/>
+
+        <LinearLayout
+            android:id="@+id/layoutNetworkControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button android:id="@+id/btnHost" android:layout_width="match_parent" android:layout_height="50dp" android:text="Creează Grup (Fii Master)" android:backgroundTint="#333333" android:textColor="#FFFFFF" android:layout_marginBottom="20dp"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <EditText android:id="@+id/etIp" android:layout_width="0dp" android:layout_height="50dp" android:layout_weight="1" android:hint="IP Master..." android:textColorHint="#888888" android:textColor="#FFFFFF" android:backgroundTint="#1DB954" android:layout_marginEnd="10dp"/>
+                <Button android:id="@+id/btnJoin" android:layout_width="wrap_content" android:layout_height="50dp" android:text="Alătură-te" android:backgroundTint="#333333" android:textColor="#FFFFFF" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</FrameLayout>
